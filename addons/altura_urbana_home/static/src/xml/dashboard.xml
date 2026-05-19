@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="altura_urbana_dashboard">
+        <div class="o_altura_dashboard container-fluid py-3">
+
+            <t t-if="state.loading">
+                <div class="text-center text-muted py-5">Cargando panel…</div>
+            </t>
+
+            <t t-if="state.error">
+                <div class="alert alert-danger" role="alert">
+                    No se pudo cargar el panel:
+                    <t t-esc="state.error"/>
+                </div>
+            </t>
+
+            <t t-if="!state.loading and !state.error and state.data">
+                <div class="o_altura_dashboard_header mb-4">
+                    <h1 class="o_altura_dashboard_title h3 mb-1">Altura Urbana</h1>
+                    <p class="text-muted mb-0">
+                        Resumen operativo ·
+                        <t t-esc="state.data.today"/>
+                        <t t-if="userDisplayName">
+                            · <t t-esc="userDisplayName"/>
+                        </t>
+                    </p>
+                </div>
+
+                <t t-if="state.data.demo_banner">
+                    <div class="alert alert-light border small text-muted mb-4" role="status">
+                        <t t-esc="state.data.demo_banner"/>
+                    </div>
+                </t>
+
+                <!-- KPIs -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="o_altura_kpi card h-100 cursor-pointer shadow-sm"
+                             t-on-click="() => this.action.doAction('altura_propiedad.action_altura_propiedad')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Propiedades</div>
+                                <div class="o_altura_kpi_value display-6">
+                                    <t t-esc="state.data.counts.propiedad"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="o_altura_kpi card h-100 cursor-pointer shadow-sm"
+                             t-on-click="() => this.openActWindow('altura.contrato', 'Contratos activos', [['state', '=', 'activo']])">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Contratos activos</div>
+                                <div class="o_altura_kpi_value display-6">
+                                    <t t-esc="state.data.counts.contrato_activo"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="o_altura_kpi card h-100 cursor-pointer shadow-sm"
+                             t-on-click="() => this.openPagosDomain([['state', 'in', ['pendiente', 'vencido']]], 'Cobros y pagos pendientes')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Pagos pendientes / vencidos</div>
+                                <div class="d-flex gap-3 flex-wrap mt-2">
+                                    <span class="badge text-bg-warning rounded-pill">
+                                        <t t-esc="state.data.counts.pago_pendiente"/> pend.
+                                    </span>
+                                    <span class="badge text-bg-danger rounded-pill">
+                                        <t t-esc="state.data.counts.pago_vencido"/> venc.
+                                    </span>
+                                </div>
+                                <div class="small text-muted mt-2">
+                                    Ingresos por cobrar:
+                                    <strong t-esc="fmtMoney(state.data.pagos_importe.ingreso_pendiente + state.data.pagos_importe.ingreso_vencido)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="o_altura_kpi card h-100 cursor-pointer shadow-sm"
+                             t-on-click="() => this.openIncidenciasAbiertas()">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Incidencias abiertas</div>
+                                <div class="o_altura_kpi_value display-6">
+                                    <t t-esc="state.data.counts.incidencia_abierta"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda fila KPIs -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="card h-100 shadow-sm cursor-pointer"
+                             t-on-click="() => this.action.doAction('altura_perfil.action_altura_perfil')">
+                            <div class="card-body py-3 d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Perfiles patrimoniales</span>
+                                <span class="fs-4 fw-semibold"><t t-esc="state.data.counts.perfil"/></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="card h-100 shadow-sm cursor-pointer"
+                             t-on-click="() => this.safeDoAction('altura_documentos.action_altura_documentos', 'documento')">
+                            <div class="card-body py-3 d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Documentos</span>
+                                <span class="fs-4 fw-semibold"><t t-esc="state.data.counts.documento"/></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div t-if="state.data.features.renta" class="col-12 col-sm-6 col-md-4">
+                        <div class="card h-100 shadow-sm cursor-pointer"
+                             t-on-click="() => this.safeDoAction('altura_renta.action_altura_renta', 'renta')">
+                            <div class="card-body py-3 d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Rentas activas</span>
+                                <span class="fs-4 fw-semibold"><t t-esc="state.data.counts.renta_activa"/></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <!-- Arqueo rápido -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header fw-semibold">Liquidez (importes)</div>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center cursor-pointer"
+                                    t-on-click="() => this.openPagosDomain([['tipo', '=', 'ingreso'], ['state', '=', 'pendiente']], 'Ingresos pendientes')">
+                                    <span>Ingresos pendientes</span>
+                                    <span class="fw-semibold" t-esc="fmtMoney(state.data.pagos_importe.ingreso_pendiente)"/>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center cursor-pointer"
+                                    t-on-click="() => this.openPagosDomain([['tipo', '=', 'ingreso'], ['state', '=', 'vencido']], 'Ingresos vencidos')">
+                                    <span class="text-danger">Ingresos vencidos</span>
+                                    <span class="fw-semibold text-danger" t-esc="fmtMoney(state.data.pagos_importe.ingreso_vencido)"/>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center cursor-pointer"
+                                    t-on-click="() => this.openPagosDomain([['tipo', '=', 'gasto'], ['state', '=', 'pendiente']], 'Gastos pendientes')">
+                                    <span>Gastos pendientes</span>
+                                    <span class="fw-semibold" t-esc="fmtMoney(state.data.pagos_importe.gasto_pendiente)"/>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center cursor-pointer"
+                                    t-on-click="() => this.openPagosDomain([['tipo', '=', 'gasto'], ['state', '=', 'vencido']], 'Gastos vencidos')">
+                                    <span>Gastos vencidos</span>
+                                    <span class="fw-semibold" t-esc="fmtMoney(state.data.pagos_importe.gasto_vencido)"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contratos próximos a finalizar -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Contratos — fin próximo (30 días)</span>
+                                <button type="button" class="btn btn-sm btn-link p-0"
+                                        t-on-click="() => this.openContratosProximosFin()">Ver todos</button>
+                            </div>
+                            <div class="card-body p-0">
+                                <t t-if="state.data.contratos_proximos_fin.length === 0">
+                                    <div class="p-3 text-muted small">Sin vencimientos en la ventana actual.</div>
+                                </t>
+                                <ul t-else="" class="list-group list-group-flush">
+                                    <t t-foreach="state.data.contratos_proximos_fin" t-as="c" t-key="c.id">
+                                        <li class="list-group-item list-group-item-action small cursor-pointer py-2"
+                                            t-on-click="() => this.openContratoForm(c)">
+                                            <div class="d-flex justify-content-between gap-2">
+                                                <span class="text-truncate" t-esc="c.name"/>
+                                                <span class="text-nowrap text-muted" t-esc="c.date_end"/>
+                                            </div>
+                                            <div class="text-muted text-truncate" t-esc="c.propiedad_name"/>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagos recientes -->
+                    <div class="col-12 col-lg-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span class="fw-semibold">Últimos movimientos</span>
+                                <button type="button" class="btn btn-sm btn-link p-0"
+                                        t-on-click="() => this.safeDoAction('altura_pagos.action_altura_pagos', 'pago')">Ir a Pagos</button>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    <t t-foreach="state.data.recent_pagos" t-as="p" t-key="p.id">
+                                        <li class="list-group-item list-group-item-action small cursor-pointer py-2"
+                                            t-on-click="() => this.openPagoForm(p)">
+                                            <div class="d-flex justify-content-between gap-2">
+                                                <span class="text-truncate" t-esc="p.name"/>
+                                                <span class="text-nowrap fw-semibold" t-esc="fmtMoney(p.importe)"/>
+                                            </div>
+                                            <div class="text-muted">
+                                                <t t-esc="p.fecha"/>
+                                                · <t t-esc="p.tipo_label"/>
+                                                · <t t-esc="p.state_label"/>
+                                            </div>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desglose -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header fw-semibold">Propiedades por tipo</div>
+                            <table class="table table-sm mb-0">
+                                <tbody>
+                                    <t t-foreach="state.data.props_by_type" t-as="row" t-key="row.key + row.label">
+                                        <tr class="cursor-pointer"
+                                            t-on-click="() => row.key !== '' ? this.openActWindow('altura.propiedad', 'Propiedades', [['tipo_activo', '=', row.key]]) : this.openActWindow('altura.propiedad', 'Propiedades', [['tipo_activo', '=', false]])">
+                                            <td t-esc="row.label"/>
+                                            <td class="text-end fw-semibold" t-esc="row.count"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header fw-semibold">Contratos por estado</div>
+                            <table class="table table-sm mb-0">
+                                <tbody>
+                                    <t t-foreach="state.data.contratos_by_state" t-as="row" t-key="row.key + row.label">
+                                        <tr class="cursor-pointer"
+                                            t-on-click="() => row.key !== '' ? this.openActWindow('altura.contrato', 'Contratos', [['state', '=', row.key]]) : this.openActWindow('altura.contrato', 'Contratos', [['state', '=', false]])">
+                                            <td t-esc="row.label"/>
+                                            <td class="text-end fw-semibold" t-esc="row.count"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header fw-semibold">Pagos (estado × tipo)</div>
+                            <table class="table table-sm mb-0">
+                                <tbody>
+                                    <t t-foreach="state.data.pagos_by_state_tipo" t-as="row" t-key="row.state + row.tipo">
+                                        <tr class="cursor-pointer"
+                                            t-on-click="() => this.openPagosDomain([['state', '=', row.state], ['tipo', '=', row.tipo]], 'Pagos')">
+                                            <td>
+                                                <span t-esc="row.state_label"/>
+                                                <span class="text-muted"> · </span>
+                                                <span t-esc="row.tipo_label"/>
+                                            </td>
+                                            <td class="text-end fw-semibold" t-esc="row.count"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accesos rápidos -->
+                <div class="card shadow-sm">
+                    <div class="card-header fw-semibold">Accesos rápidos</div>
+                    <div class="card-body d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-primary btn-sm"
+                                t-on-click="() => this.action.doAction('altura_propiedad.action_altura_propiedad')">Propiedades</button>
+                        <button type="button" class="btn btn-primary btn-sm"
+                                t-on-click="() => this.action.doAction('altura_perfil.action_altura_perfil')">Perfiles</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

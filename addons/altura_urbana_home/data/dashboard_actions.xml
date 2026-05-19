@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_open_altura_propiedad" model="ir.actions.server">
+        <field name="name">Abrir Propiedades</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_propiedad.action_altura_propiedad').read()[0]
+        </field>
+    </record>
+
+    <record id="action_open_altura_perfil" model="ir.actions.server">
+        <field name="name">Abrir Perfiles</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_perfil.action_altura_perfil').read()[0]
+        </field>
+    </record>
+
+    <record id="action_open_altura_contrato" model="ir.actions.server">
+        <field name="name">Abrir Contratos</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_contratos.action_altura_contrato').read()[0]
+        </field>
+    </record>
+
+    <record id="action_open_altura_incidencias" model="ir.actions.server">
+        <field name="name">Abrir Incidencias</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_incidencias.action_altura_incidencias').read()[0]
+        </field>
+    </record>
+
+    <record id="action_open_altura_pagos" model="ir.actions.server">
+        <field name="name">Abrir Pagos</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_pagos.action_altura_pagos').read()[0]
+        </field>
+    </record>
+
+  <record id="action_open_altura_rentas" model="ir.actions.server">
+        <field name="name">Abrir Rentas</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_renta.action_altura_renta').read()[0]
+        </field>
+    </record>
+
+
+
+    <record id="action_open_altura_documentos" model="ir.actions.server">
+        <field name="name">Abrir Documentos</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env.ref('altura_documentos.action_altura_documentos').read()[0]
+        </field>
+    </record>
+
+</odoo>
+

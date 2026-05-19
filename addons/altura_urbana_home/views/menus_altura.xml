@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Solo menús cuyo módulo está en este repo. El resto de expansión: menús en cada addon. -->
+    <menuitem
+        id="menu_altura_perfil"
+        name="Perfiles"
+        parent="altura_propiedad.menu_altura_urbana_root"
+        action="altura_perfil.action_altura_perfil"
+        sequence="15"/>
+</odoo>

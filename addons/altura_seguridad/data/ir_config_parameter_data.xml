@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="icp_altura_attachment_guard" model="ir.config_parameter" forcecreate="1">
+        <field name="key">altura_seguridad.attachment_guard</field>
+        <field name="value">True</field>
+    </record>
+    <record id="icp_altura_attachment_max_mb" model="ir.config_parameter" forcecreate="1">
+        <field name="key">altura_seguridad.attachment_max_mb</field>
+        <field name="value">25</field>
+    </record>
+    <record id="icp_altura_attachment_skip_models" model="ir.config_parameter" forcecreate="1">
+        <field name="key">altura_seguridad.attachment_skip_models</field>
+        <field name="value">ir.ui.view,ir.module.module,digest.digest</field>
+    </record>
+    <record id="icp_altura_block_svg" model="ir.config_parameter" forcecreate="1">
+        <field name="key">altura_seguridad.block_svg</field>
+        <field name="value">True</field>
+    </record>
+    <record id="icp_altura_danger_ext" model="ir.config_parameter" forcecreate="1">
+        <field name="key">altura_seguridad.block_danger_extensions</field>
+        <field name="value">.exe,.bat,.cmd,.com,.msi,.dll,.scr,.ps1,.vbs,.jar,.hta,.msp,.reg,.scf,.lnk</field>
+    </record>
+</odoo>

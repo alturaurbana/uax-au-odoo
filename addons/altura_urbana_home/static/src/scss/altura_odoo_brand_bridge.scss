@@ -1,0 +1,8 @@
+// -----------------------------------------------------------------------------
+// Cargar ANTES de web/static/src/scss/primary_variables.scss (ver __manifest__).
+// Odoo define $o-brand-primary a partir de $o-community-color (morado #71639e).
+// Al fijar aquí el azul Altura, $o-action, enlaces .text-primary, botones, etc.
+// dejan de heredar el morado.
+// -----------------------------------------------------------------------------
+$o-community-color: #1f3b4d;
+$o-enterprise-color: #1f3b4d;

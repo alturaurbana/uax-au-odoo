@@ -1,0 +1,286 @@
+// Altura Urbana — estilos backend (después de primary_variables + bridge de marca)
+$altura-brand-blue: #1f3b4d;
+$altura-arena: #dcd2c1;
+$o-brand-info: #1e5eff;
+
+$altura-menu-text: $altura-arena;
+$altura-nav-hover-bg: rgba(255, 255, 255, 0.16);
+$altura-nav-text-hover: $altura-arena;
+$altura-dropdown-bg: lighten($altura-brand-blue, 8%);
+
+$altura-btn-blue-hover: lighten($altura-brand-blue, 10%);
+$altura-btn-blue-active: darken($altura-brand-blue, 6%);
+
+// BOTONES: contenedor azul; texto blanco (principal) o arena (secundario)
+@mixin altura-btn-blue-base {
+    background-color: $altura-brand-blue !important;
+    border-color: $altura-brand-blue !important;
+}
+
+.btn-primary,
+.btn-fill-primary {
+    @include altura-btn-blue-base;
+    color: #fff !important;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $altura-btn-blue-hover !important;
+        border-color: $altura-btn-blue-hover !important;
+        color: #fff !important;
+    }
+
+    &:active,
+    &.active {
+        background-color: $altura-btn-blue-active !important;
+        border-color: $altura-btn-blue-active !important;
+        color: #fff !important;
+    }
+
+    &:disabled,
+    &.disabled {
+        opacity: 0.55 !important;
+        color: #fff !important;
+    }
+}
+
+.btn-secondary,
+.btn-fill-secondary {
+    @include altura-btn-blue-base;
+    color: $altura-arena !important;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $altura-btn-blue-hover !important;
+        border-color: $altura-btn-blue-hover !important;
+        color: #fff !important;
+    }
+
+    &:active,
+    &.active {
+        background-color: $altura-btn-blue-active !important;
+        border-color: $altura-btn-blue-active !important;
+        color: #fff !important;
+    }
+
+    &:disabled,
+    &.disabled {
+        opacity: 0.55 !important;
+        color: $altura-arena !important;
+    }
+}
+
+// Contorno: mismo azul; relleno al hover con texto blanco
+.btn-outline-primary,
+.btn-outline-secondary {
+    color: $altura-brand-blue !important;
+    border-color: $altura-brand-blue !important;
+    background-color: transparent !important;
+
+    &:hover,
+    &:focus-visible {
+        @include altura-btn-blue-base;
+        color: #fff !important;
+    }
+
+    &:active,
+    &.active {
+        background-color: $altura-btn-blue-active !important;
+        border-color: $altura-btn-blue-active !important;
+        color: #fff !important;
+    }
+}
+
+// CHECKBOXES / RADIOS
+.custom-control-input:checked ~ .custom-control-label::before {
+    background-color: $altura-brand-blue !important;
+    border-color: $altura-brand-blue !important;
+}
+
+// ---------------------------------------------------------------------------
+// Barra superior: fondo azul, texto arena; hover = chip claro + texto arena
+// ---------------------------------------------------------------------------
+@mixin altura-nav-interactive-base {
+    color: $altura-menu-text !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+@mixin altura-nav-interactive-hover {
+    background-color: $altura-nav-hover-bg !important;
+    color: $altura-nav-text-hover !important;
+}
+
+.o_main_navbar {
+    background-color: $altura-brand-blue !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2) !important;
+    color: $altura-menu-text !important;
+
+    .o_menu_brand {
+        @include altura-nav-interactive-base;
+        border-radius: 0.25rem;
+
+        &:hover,
+        &:focus {
+            @include altura-nav-interactive-hover;
+        }
+    }
+
+    .o_navbar_apps_menu .dropdown-toggle,
+    .o_menu_toggle {
+        @include altura-nav-interactive-base;
+        border-radius: 0.25rem;
+
+        &:hover,
+        &:focus {
+            @include altura-nav-interactive-hover;
+        }
+    }
+
+    .o_navbar_apps_menu .dropdown-toggle::after {
+        border-top-color: $altura-menu-text !important;
+    }
+
+    .o_navbar_apps_menu .dropdown-toggle:hover::after,
+    .o_navbar_apps_menu .dropdown-toggle:focus::after,
+    .o_navbar_apps_menu .dropdown-toggle.show::after {
+        border-top-color: $altura-nav-text-hover !important;
+    }
+
+    .o_menu_sections {
+        .dropdown-toggle,
+        .o_nav_entry > a,
+        a.o_nav_entry,
+        .o_nav_entry .dropdown-toggle {
+            @include altura-nav-interactive-base;
+            border-radius: 0.25rem;
+        }
+
+        .dropdown-toggle:hover,
+        .dropdown-toggle:focus,
+        .o_nav_entry > a:hover,
+        .o_nav_entry > a:focus,
+        a.o_nav_entry:hover,
+        a.o_nav_entry:focus,
+        .o_nav_entry .dropdown-toggle:hover,
+        .o_nav_entry .dropdown-toggle:focus {
+            @include altura-nav-interactive-hover;
+        }
+
+        .dropdown-toggle::after {
+            border-top-color: $altura-menu-text !important;
+        }
+
+        .dropdown-toggle:hover::after,
+        .dropdown-toggle:focus::after,
+        .dropdown-toggle.show::after {
+            border-top-color: $altura-nav-text-hover !important;
+        }
+    }
+
+    [data-menu-xmlid^="altura_"] {
+        @include altura-nav-interactive-base;
+        border-radius: 0.25rem;
+
+        &:hover,
+        &:focus {
+            @include altura-nav-interactive-hover;
+        }
+    }
+
+    .o_menu_sections .dropdown-menu,
+    .o_navbar_apps_menu .dropdown-menu {
+        background-color: $altura-dropdown-bg !important;
+        border-color: rgba(0, 0, 0, 0.15) !important;
+
+        .dropdown-item,
+        a.dropdown-item,
+        button.dropdown-item {
+            color: $altura-menu-text !important;
+            background-color: transparent !important;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .dropdown-item:hover,
+        .dropdown-item:focus,
+        a.dropdown-item:hover,
+        a.dropdown-item:focus,
+        button.dropdown-item:hover,
+        button.dropdown-item:focus {
+            background-color: $altura-nav-hover-bg !important;
+            color: $altura-nav-text-hover !important;
+        }
+
+        .dropdown-divider {
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+    }
+
+    .o_menu_systray {
+        .dropdown-toggle,
+        .o-dropdown--narrow,
+        button.o-dropdown {
+            color: rgba(255, 255, 255, 0.92) !important;
+            border-radius: 0.25rem;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .dropdown-toggle:hover,
+        .dropdown-toggle:focus,
+        .o-dropdown--narrow:hover,
+        button.o-dropdown:hover {
+            background-color: $altura-nav-hover-bg !important;
+            color: $altura-arena !important;
+        }
+
+        .dropdown-menu {
+            background-color: var(--Dropdown__background-color, #fff) !important;
+
+            .dropdown-item,
+            a.dropdown-item {
+                color: inherit !important;
+                transition: background-color 0.12s ease, color 0.12s ease;
+            }
+
+            .dropdown-item:hover,
+            .dropdown-item:focus,
+            a.dropdown-item:hover,
+            a.dropdown-item:focus {
+                background-color: rgba(0, 0, 0, 0.06) !important;
+                color: #212529 !important;
+            }
+        }
+    }
+}
+
+// Refuerzo: enlaces “acción” en cabecera / listas (por si queda morado compilado)
+.o_web_client a.text-primary,
+.o_web_client .text-primary,
+.o_web_client .btn-link.text-primary {
+    color: $altura-brand-blue !important;
+}
+
+.o_altura_dashboard {
+    max-width: 1400px;
+
+    .o_altura_dashboard_title {
+        color: $altura-brand-blue;
+        font-weight: 600;
+    }
+
+    .o_altura_kpi {
+        border: 1px solid rgba(31, 59, 77, 0.12);
+        transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .o_altura_kpi:hover {
+        border-color: $altura-brand-blue;
+        box-shadow: 0 0.25rem 0.75rem rgba(31, 59, 77, 0.12) !important;
+    }
+
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(31, 59, 77, 0.04);
+    }
+}

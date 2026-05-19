@@ -1,0 +1,45 @@
+<odoo>
+
+    <!-- Vista lista básica -->
+    <record id="view_altura_perfil_tree" model="ir.ui.view">
+        <field name="name">altura.perfil.tree</field>
+        <field name="model">altura.perfil</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="tipo"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario básica -->
+    <record id="view_altura_perfil_form" model="ir.ui.view">
+        <field name="name">altura.perfil.form</field>
+        <field name="model">altura.perfil</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="tipo"/>
+                        <field name="state"/>
+                    </group>
+                    <group>
+                        <field name="user_ids" widget="many2many_tags"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de ventana -->
+    <record id="action_altura_perfil" model="ir.actions.act_window">
+        <field name="name">Perfiles Patrimoniales</field>
+        <field name="res_model">altura.perfil</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

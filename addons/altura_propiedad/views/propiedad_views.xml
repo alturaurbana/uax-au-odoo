@@ -1,0 +1,157 @@
+<odoo>
+
+    <!-- ========================= -->
+    <!-- VISTA TREE -->
+    <!-- ========================= -->
+
+    <record id="view_altura_propiedad_tree" model="ir.ui.view">
+        <field name="name">altura.propiedad.tree</field>
+        <field name="model">altura.propiedad</field>
+        <field name="priority" eval="-10"/>
+        <field name="arch" type="xml">
+            <!-- Solo estas columnas: el listado no debe arrastrar más campos vía opcional -->
+            <tree string="Propiedades" decoration-muted="state == 'inactive'">
+                <field name="name"/>
+                <field name="perfil_id"/>
+                <field name="tipo_activo"/>
+                <field name="state"/>
+                <field name="zip"/>
+            </tree>
+        </field>
+    </record>
+    <!-- ========================= -->
+    <!-- VISTA FORM -->
+    <!-- ========================= -->
+
+    <record id="view_altura_propiedad_form" model="ir.ui.view">
+        <field name="name">altura.propiedad.form</field>
+        <field name="model">altura.propiedad</field>
+        <field name="arch" type="xml">
+            <form string="Propiedad">
+
+                <!-- HEADER -->
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="active,inactive"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nombre de la propiedad"/>
+                        </h1>
+                    </div>
+
+                    <!-- Dos columnas: campos cercanos izq./dcha.; evita dispersión en cuatro esquinas -->
+                    <group string="Identificación" col="2">
+                        <field name="perfil_id"/>
+                        <field name="tipo_activo"/>
+                        <field name="state"/>
+                        <field name="zip"/>
+                    </group>
+
+                    <group string="Referencia y vínculos" col="2">
+                        <field name="referencia"/>
+                        <field name="ref_catastral"/>
+                        <field name="partner_principal_id"/>
+                        <field name="user_id"/>
+                    </group>
+
+                    <group string="Riesgo y liquidez" col="2">
+                        <field name="riesgo_activo"/>
+                        <field name="liquidez"/>
+                    </group>
+
+                    <!-- NOTEBOOK -->
+                    <notebook>
+
+                        <!-- ========================= -->
+                        <!-- DATOS GENERALES -->
+                        <!-- ========================= -->
+                        <page string="Datos generales">
+                            <group col="2">
+                                <field name="street"/>
+                                <field name="city"/>
+                                <field name="province"/>
+                                <field name="country_id"/>
+                            </group>
+
+                            <group col="2">
+                                <field name="superficie_m2"/>
+                                <field name="habitaciones"/>
+                                <field name="banos"/>
+                                <field name="fachada_m"/>
+                            </group>
+
+                            <group col="2">
+                                <field name="salida_humos"/>
+                                <field name="numero_plaza"/>
+                                <field name="cubierto"/>
+                            </group>
+                        </page>
+
+                        <!-- ========================= -->
+                        <!-- ECONOMÍA -->
+                        <!-- ========================= -->
+                        <page string="Economía">
+                            <group col="2">
+                                <field name="precio_adquisicion"/>
+                                <field name="fecha_adquisicion"/>
+                                <field name="venta_objetivo"/>
+                                <field name="alquiler_objetivo_mensual"/>
+                            </group>
+
+                            <group col="2">
+                                <field name="ingreso_anual_objetivo"/>
+                                <field name="gasto_anual_estimado"/>
+                                <field name="rentabilidad_objetivo"/>
+                            </group>
+                        </page>
+
+                        <!-- ========================= -->
+                        <!-- SEGURO -->
+                        <!-- ========================= -->
+                        <page string="Seguro">
+                            <group col="2">
+                                <field name="seguro_compania"/>
+                                <field name="seguro_numero_poliza"/>
+                                <field name="seguro_tomador"/>
+                                <field name="seguro_documento"/>
+                            </group>
+                            <group col="1">
+                                <field name="seguro_notas" placeholder="Notas sobre la póliza o coberturas"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- ========================= -->
+    <!-- ACCIÓN -->
+    <!-- ========================= -->
+
+    <record id="action_altura_propiedad" model="ir.actions.act_window">
+        <field name="name">Propiedades</field>
+        <field name="res_model">altura.propiedad</field>
+        <field name="view_mode">tree,form</field>
+        <!-- Limpia asociaciones viejas de la acción y fuerza árbol + formulario de este módulo -->
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_altura_propiedad_tree'), 'sequence': 10}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_altura_propiedad_form'), 'sequence': 20}),
+        ]"/>
+    </record>
+
+    <!-- ========================= -->
+    <!-- MENÚ -->
+    <!-- ========================= -->
+
+    <menuitem
+        id="menu_altura_propiedad"
+        name="Propiedades"
+        parent="altura_propiedad.menu_altura_urbana_root"
+        action="action_altura_propiedad"
+        sequence="10"/>
+</odoo>

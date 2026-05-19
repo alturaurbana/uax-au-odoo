@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Menú raíz Altura Urbana (sin acción hasta cargar altura_urbana_home) -->
+    <menuitem
+        id="menu_altura_urbana_root"
+        name="Altura Urbana"
+        sequence="1"/>
+</odoo>

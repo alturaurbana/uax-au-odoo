@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_altura_dashboard" model="ir.actions.act_window">
+        <field name="name">Altura Urbana</field>
+        <field name="res_model">altura.dashboard</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <menuitem
+        id="menu_altura_urbana_root"
+        name="Altura Urbana"
+        action="action_altura_dashboard"
+        sequence="1"/>
+
+    <record id="view_altura_dashboard_form" model="ir.ui.view">
+        <field name="name">altura.dashboard.form</field>
+        <field name="model">altura.dashboard</field>
+        <field name="arch" type="xml">
+
+            <form class="o_form_nosheet">
+                <sheet>
+
+                    <div style="text-align:center; margin:24px 0;">
+                        <h1 style="font-weight:300;">Altura Urbana</h1>
+                    </div>
+
+                    <div style="border-bottom:1px solid #ddd; margin:16px 0;"/>
+
+                    <div style="text-align:center;">
+                        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+
+                            <button string="Propiedades" type="action" name="action_open_altura_propiedad" class="btn btn-primary"/>
+                            <button string="Perfiles" type="action" name="action_open_altura_perfil" class="btn btn-primary"/>
+                            <button string="Contratos" type="action" name="action_open_altura_contrato" class="btn btn-primary"/>
+                            <button string="Incidencias" type="action" name="action_open_altura_incidencias" class="btn btn-primary"/>
+                            <button string="Pagos" type="action" name="action_open_altura_pagos" class="btn btn-primary"/>
+			    <button string="Rentas" type="action" name="action_open_altura_rentas" class="btn btn-primary"/>			    
+                            <button string="Documentos" type="action" name="action_open_altura_documentos" class="btn btn-primary"/>
+
+                        </div>
+                    </div>
+
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+</odoo>

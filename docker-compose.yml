@@ -1,0 +1,68 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    container_name: odoo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:17.0
+    container_name: odoo_app
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      # Rutas relativas al directorio donde está este docker-compose.yml (evita fallos si no es /home/odoo-altura).
+      - ./addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+      - ./log:/var/log/odoo
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+    command: >
+      odoo
+      -c /etc/odoo/odoo.conf
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+
+  # Actualiza módulos en la base de datos (obligatorio tras cambiar XML/Python).
+  #   cd <carpeta-del-repo>   # p. ej. cd /home/au/odoo-altura
+  #   sudo docker compose up -d
+  #   sudo docker compose --profile upgrade run --rm odoo-upgrade
+  # Config en el host (no uses /etc/odoo salvo dentro del contenedor):
+  #   sudo grep … ./config/odoo.conf
+  #   sudo docker compose exec odoo cat /etc/odoo/odoo.conf
+  # `-d`: nombre de la BD PostgreSQL (tienes alturaurbana0601 y odoo_db; usa la del login Odoo).
+  odoo-upgrade:
+    profiles: ["upgrade"]
+    image: odoo:17.0
+    container_name: odoo_upgrade_on_demand
+    depends_on:
+      - db
+    volumes:
+      - ./addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+      - ./log:/var/log/odoo
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+    command: >
+      odoo
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      -c /etc/odoo/odoo.conf
+      -d alturaurbana0601
+      -u altura_seguridad,altura_perfil,altura_propiedad,altura_urbana_home
+      --stop-after-init
+
+volumes:
+  odoo-db-data:

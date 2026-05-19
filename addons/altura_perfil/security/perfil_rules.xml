@@ -1,0 +1,15 @@
+<odoo>
+    <!--
+    Regla de seguridad:
+    Un usuario solo puede ver perfiles
+    en los que esté explícitamente incluido
+    -->
+
+    <record id="altura_perfil_rule_user" model="ir.rule">
+        <field name="name">Perfil patrimonial - acceso por usuario</field>
+        <field name="model_id" ref="model_altura_perfil"/>
+        <field name="domain_force">
+            [('user_ids', 'in', [user.id])]
+        </field>
+    </record>
+</odoo>

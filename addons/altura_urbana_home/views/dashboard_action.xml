@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Acción CLIENTE -->
+    <record id="action_altura_dashboard_client" model="ir.actions.client">
+        <field name="name">Altura Urbana</field>
+        <field name="tag">altura_urbana_dashboard</field>
+    </record>
+
+    <!-- Enlaza la acción cliente al menú raíz definido en altura_propiedad -->
+    <record id="altura_propiedad.menu_altura_urbana_root" model="ir.ui.menu">
+        <field name="action" ref="action_altura_dashboard_client"/>
+    </record>
+
+</odoo>
